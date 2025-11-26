@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Générateur de citations juridiques pour étudiants en droit - Université de la Nouvelle-Calédonie">
+    <meta name="theme-color" content="#78350f">
+    <title>Générateur de Citations Juridiques - UNC</title>
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiR8OpbsOpcmF0ZXVyIGRlIENpdGF0aW9ucyBKdXJpZGlxdWVzIiwic2hvcnRfbmFtZSI6IkNpdGF0aW9ucyBEcm9pdCIsImRlc2NyaXB0aW9uIjoiT3V0aWwgZGUgZ8OpbsOpcmF0aW9uIGRlIGNpdGF0aW9ucyBiaWJsaW9ncmFwaGlxdWVzIHBvdXIgbGUgZHJvaXQiLCJzdGFydF91cmwiOiIvIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiI2ZmZmZmZiIsInRoZW1lX2NvbG9yIjoiIzc4MzUwZiIsImljb25zIjpbeyJzcmMiOiJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lJSGRwWkhSb1BTSXhNakFpSUdobGFXZG9kRDBpTVRJd0lqNDhjbVZqZENCM2FXUjBhRDBpTVRJd0lpQm9aV2xuYUhROUlqRXlNQ0lnWm1sc2JEMGlJemM0TXpVd1ppSXZQanh3WVhSb0lHUTlJazB6TUNBMk1FdzVNQ0EwTUV3M01DQXlNRXcxTUNBME1Fb3pNQ0EyTUhvaUlHWnBiR3c5SW1GdGFtVnlJaTgrUEM5emRtYysiLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9XX0=">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- React -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: linear-gradient(135deg, #f8fafc 0%, #fafaf9 50%, #fefce8 100%);
+            min-height: 100vh;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .flex { display: flex; }
+        .flex-wrap { flex-wrap: wrap; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .justify-between { justify-content: space-between; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-5 { gap: 1.25rem; }
+        .gap-6 { gap: 1.5rem; }
+        .gap-8 { gap: 2rem; }
+
+        .grid { display: grid; }
+        .space-y-2 > * + * { margin-top: 0.5rem; }
+        .space-y-5 > * + * { margin-top: 1.25rem; }
+        .space-y-6 > * + * { margin-top: 1.5rem; }
+
+        .w-full { width: 100%; }
+        .h-10 { height: 2.5rem; }
+        .w-4, .h-4 { width: 1rem; height: 1rem; }
+        .w-5, .h-5 { width: 1.25rem; height: 1.25rem; }
+        .w-10 { width: 2.5rem; }
+
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+        .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+        .p-4 { padding: 1rem; }
+        .p-6 { padding: 1.5rem; }
+        .p-8 { padding: 2rem; }
+
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .ml-1 { margin-left: 0.25rem; }
+        .ml-14 { margin-left: 3.5rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-16 { margin-top: 4rem; }
+
+        .pb-4 { padding-bottom: 1rem; }
+
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+
+        .italic { font-style: italic; }
+
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+
+        .border-2 { border: 2px solid; }
+        .border-b-2 { border-bottom: 2px solid; }
+
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .sticky { position: sticky; }
+        .top-6 { top: 1.5rem; }
+        .overflow-hidden { overflow: hidden; }
+
+        .block { display: block; }
+
+        /* Colors */
+        .text-white { color: white; }
+        .text-red-600 { color: #dc2626; }
+        .text-stone-400 { color: #a8a29e; }
+        .text-stone-500 { color: #78716c; }
+        .text-stone-700 { color: #44403c; }
+        .text-stone-800 { color: #292524; }
+        .text-blue-800 { color: #1e40af; }
+        .text-blue-900 { color: #1e3a8a; }
+        .text-blue-600 { color: #2563eb; }
+        .text-amber-100 { color: #fef3c7; }
+
+        .bg-white { background-color: white; }
+        .bg-stone-50 { background-color: #fafaf9; }
+        .bg-stone-100 { background-color: #f5f5f4; }
+        .bg-amber-900 { background-color: #78350f; }
+
+        .border-stone-200 { border-color: #e7e5e4; }
+        .border-stone-300 { border-color: #d6d3d1; }
+        .border-blue-200 { border-color: #bfdbfe; }
+        .border-amber-900 { border-color: #78350f; }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, #78350f 0%, #57534e 50%, #1e293b 100%);
+            color: white;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .card {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            padding: 2rem;
+            border: 1px solid #e7e5e4;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e7e5e4;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #92400e;
+            box-shadow: 0 0 0 3px rgba(146, 64, 14, 0.1);
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .min-h-screen { min-height: 100vh; }
+
+        .serif {
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .citation-output {
+            font-family: 'Crimson Pro', serif;
+            line-height: 1.7;
+        }
+
+        .citation-output i {
+            font-style: italic;
+        }
+
+        .tab-button {
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            background: #f5f5f4;
+            color: #44403c;
+        }
+
+        .tab-button:hover {
+            background: #e7e5e4;
+        }
+
+        .tab-button.active {
+            background: #78350f;
+            color: white;
+        }
+
+        .tab-button::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #92400e, #b45309);
+            transform: scaleX(0);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tab-button.active::after {
+            transform: scaleX(1);
+        }
+
+        .type-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            text-align: left;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            background: #fafaf9;
+        }
+
+        .type-card:hover {
+            border-color: #d6d3d1;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .type-card.active {
+            border-color: #92400e;
+            background: linear-gradient(135deg, #fef3c7 0%, #fef9f3 100%);
+            box-shadow: 0 4px 12px rgba(146, 64, 14, 0.15);
+        }
+
+        .type-card-label {
+            font-weight: 500;
+            color: #292524;
+        }
+
+        .field-group {
+            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .citation-box {
+            background: linear-gradient(135deg, #ffffff 0%, #fefce8 100%);
+            border: 2px solid #d6d3d1;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.75rem;
+            padding: 2rem;
+        }
+
+        .citation-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #92400e, #b45309, #92400e);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 0%; }
+            50% { background-position: 100% 0%; }
+        }
+
+        .copy-button {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #78350f;
+            color: white;
+            border-radius: 0.5rem;
+            font-weight: 500;
+        }
+
+        .copy-button:hover:not(:disabled) {
+            background: #92400e;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(120, 53, 15, 0.3);
+        }
+
+        .copy-button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .header-decoration {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(146, 64, 14, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .z-10 { z-index: 10; }
+
+        .citation-output-box {
+            color: #292524;
+            font-size: 1rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 2px solid #e7e5e4;
+        }
+
+        .empty-state {
+            color: #a8a29e;
+            font-style: italic;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #ecfeff 100%);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border: 2px solid #bfdbfe;
+        }
+
+        .info-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: #1e3a8a;
+            margin-bottom: 0.75rem;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            color: #1e40af;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-bullet {
+            color: #2563eb;
+            font-weight: 700;
+            margin-top: 0.125rem;
+        }
+
+        footer {
+            background: linear-gradient(90deg, #1e293b 0%, #57534e 50%, #78350f 100%);
+            color: white;
+            margin-top: 4rem;
+            padding: 2rem 0;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #44403c;
+            margin-bottom: 0.5rem;
+        }
+
+        .field-helper {
+            font-size: 0.75rem;
+            color: #78716c;
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            font-family: 'Crimson Pro', serif;
+            color: #292524;
+            margin-bottom: 1rem;
+        }
+
+        .form-section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Crimson Pro', serif;
+            color: #292524;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #78350f;
+        }
+
+        .citation-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Crimson Pro', serif;
+            color: #292524;
+        }
+
+        .auto-fetch-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #2563eb;
+            color: white;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .auto-fetch-button:hover:not(:disabled) {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .auto-fetch-button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .spinner {
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .success-message {
+            padding: 0.75rem;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            border: 1px solid #86efac;
+        }
+
+        .error-message {
+            padding: 0.75rem;
+            background: #fee2e2;
+            color: #991b1b;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            border: 1px solid #fca5a5;
+        }
+
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid-cols-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .url-field-container {
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .grid-cols-2,
+            .grid-cols-3,
+            .grid-cols-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .md\\:grid-cols-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .md\\:grid-cols-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .lg\\:grid-cols-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .lg\\:grid-cols-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .lg\\:grid-cols-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Icons Components
+        const BookOpen = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+        );
+
+        const FileText = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+        );
+
+        const Scale = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+            </svg>
+        );
+
+        const Users = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+        );
+
+        const Link = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+            </svg>
+        );
+
+        const Archive = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+            </svg>
+        );
+
+        const Globe = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+        );
+
+        const Copy = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+        );
+
+        const Check = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            </svg>
+        );
+
+        const Download = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+            </svg>
+        );
+
+        const CitationGenerator = () => {
+            const [activeTab, setActiveTab] = useState('ouvrage');
+            const [copied, setCopied] = useState(false);
+            const [formData, setFormData] = useState({});
+            const [generatedCitation, setGeneratedCitation] = useState('');
+            const [selectedType, setSelectedType] = useState('ouvrage-imprime');
+            const [isLoadingMetadata, setIsLoadingMetadata] = useState(false);
+            const [metadataMessage, setMetadataMessage] = useState(null);
+
+            // Fonction pour récupérer les métadonnées d'une URL
+            const fetchMetadata = async (url) => {
+                if (!url || !url.startsWith('http')) {
+                    setMetadataMessage({ type: 'error', text: 'Veuillez entrer une URL valide commençant par http:// ou https://' });
+                    return;
+                }
+
+                setIsLoadingMetadata(true);
+                setMetadataMessage(null);
+
+                try {
+                    // Utilisation de l'API microlink.io
+                    const apiUrl = `https://api.microlink.io?url=${encodeURIComponent(url)}`;
+                    const response = await fetch(apiUrl);
+                    
+                    if (!response.ok) {
+                        throw new Error('Impossible de récupérer les métadonnées');
+                    }
+
+                    const result = await response.json();
+                    
+                    if (result.status === 'success' && result.data) {
+                        const data = result.data;
+                        const updates = {};
+
+                        // Récupération selon le type de source
+                        if (selectedType === 'site') {
+                            updates.titre = data.title || '';
+                            updates.auteur = data.publisher || data.author || '';
+                        } else if (selectedType === 'video') {
+                            updates.titre = data.title || '';
+                            updates.auteur = data.publisher || data.author || '';
+                            updates.editeur = data.publisher || '';
+                            if (data.date) {
+                                const date = new Date(data.date);
+                                const options = { day: 'numeric', month: 'long', year: 'numeric' };
+                                updates.date_publication = date.toLocaleDateString('fr-FR', options);
+                            }
+                        } else if (selectedType === 'podcast') {
+                            updates.titre_emission = data.title || '';
+                            updates.editeur = data.publisher || '';
+                            updates.auteur = data.author || '';
+                        }
+
+                        setFormData(prev => ({
+                            ...prev,
+                            ...updates
+                        }));
+
+                        setMetadataMessage({ 
+                            type: 'success', 
+                            text: `✓ Métadonnées récupérées avec succès${updates.titre ? ` : ${updates.titre.substring(0, 50)}${updates.titre.length > 50 ? '...' : ''}` : ''}` 
+                        });
+                        
+                        setTimeout(() => setMetadataMessage(null), 5000);
+                    } else {
+                        throw new Error('Aucune métadonnée trouvée');
+                    }
+                } catch (error) {
+                    console.error('Erreur:', error);
+                    setMetadataMessage({ 
+                        type: 'error', 
+                        text: 'Impossible de récupérer les métadonnées. Veuillez remplir les champs manuellement.' 
+                    });
+                    setTimeout(() => setMetadataMessage(null), 5000);
+                } finally {
+                    setIsLoadingMetadata(false);
+                }
+            };
+
+            const tabs = [
+                { id: 'ouvrage', label: 'Ouvrages', icon: BookOpen },
+                { id: 'article', label: 'Articles', icon: FileText },
+                { id: 'these', label: 'Thèses', icon: Users },
+                { id: 'jurisprudence', label: 'Jurisprudence', icon: Scale },
+                { id: 'multimedia', label: 'Multimédia', icon: Globe },
+                { id: 'divers', label: 'Divers', icon: Archive },
+            ];
+
+            const types = {
+                'ouvrage': [
+                    { id: 'ouvrage-imprime', label: 'Ouvrage imprimé' },
+                    { id: 'ouvrage-numerique', label: 'Ouvrage numérique' },
+                    { id: 'ouvrage-collectif', label: 'Ouvrage collectif' },
+                    { id: 'chapitre-livre', label: 'Chapitre de livre' },
+                ],
+                'article': [
+                    { id: 'article-revue', label: 'Article de revue imprimée' },
+                    { id: 'article-ligne', label: 'Article de revue en ligne' },
+                    { id: 'article-dossier', label: 'Article dans un dossier' },
+                    { id: 'encyclopedie', label: 'Article d\'encyclopédie' },
+                    { id: 'fascicule', label: 'Fascicule Jurisclasseur' },
+                ],
+                'these': [
+                    { id: 'these-imprimee', label: 'Thèse imprimée' },
+                    { id: 'these-ligne', label: 'Thèse en ligne' },
+                    { id: 'working-paper', label: 'Working paper' },
+                    { id: 'rapport', label: 'Rapport' },
+                ],
+                'jurisprudence': [
+                    { id: 'loi', label: 'Loi / Décret / Arrêté' },
+                    { id: 'code', label: 'Article de code' },
+                    { id: 'decision', label: 'Décision de justice' },
+                    { id: 'commentaire', label: 'Commentaire de décision' },
+                ],
+                'multimedia': [
+                    { id: 'site', label: 'Site internet' },
+                    { id: 'video', label: 'Vidéo en ligne' },
+                    { id: 'podcast', label: 'Émission radio / Podcast' },
+                    { id: 'illustration-web', label: 'Illustration web' },
+                ],
+                'divers': [
+                    { id: 'illustration-livre', label: 'Illustration de livre' },
+                    { id: 'illustration-revue', label: 'Illustration de revue' },
+                    { id: 'entretien', label: 'Entretien' },
+                ],
+            };
+
+            // Définition complète des champs pour chaque type
+            const fields = {
+                'ouvrage-imprime': [
+                    { name: 'auteur', label: 'Auteur', placeholder: 'NOM Prénom', required: true, helper: 'Format: NOM en majuscules, Prénom' },
+                    { name: 'titre', label: 'Titre de l\'ouvrage', placeholder: 'Droit de la famille', required: true },
+                    { name: 'tomaison', label: 'Tomaison', placeholder: 't. II : La Constitution de la Ve République' },
+                    { name: 'edition', label: 'Édition', placeholder: '9e éd.' },
+                    { name: 'lieu', label: 'Lieu d\'édition', placeholder: 'Paris', required: true },
+                    { name: 'editeur', label: 'Éditeur', placeholder: 'LGDJ', required: true },
+                    { name: 'collection', label: 'Collection', placeholder: 'coll. Droit civil' },
+                    { name: 'annee', label: 'Année', placeholder: '2025', required: true, type: 'number' },
+                    { name: 'pages', label: 'Nombre de pages', placeholder: '1 020 p.', required: true },
+                ],
+                'ouvrage-numerique': [
+                    { name: 'auteur', label: 'Auteur', placeholder: 'VERNY Édouard', required: true },
+                    { name: 'titre', label: 'Titre de l\'ouvrage', placeholder: 'Procédure pénale', required: true },
+                    { name: 'edition', label: 'Édition', placeholder: '7e éd.' },
+                    { name: 'lieu', label: 'Lieu d\'édition', placeholder: 'Paris', required: true },
+                    { name: 'editeur', label: 'Éditeur', placeholder: 'Dalloz', required: true },
+                    { name: 'collection', label: 'Collection', placeholder: 'coll. Cours' },
+                    { name: 'annee', label: 'Année', placeholder: '2020', required: true, type: 'number' },
+                    { name: 'pages', label: 'Nombre de pages', placeholder: '425 p.' },
+                    { name: 'url', label: 'URL d\'accès', placeholder: 'www.dalloz-bibliotheque.fr', required: true },
+                    { name: 'date_consultation', label: 'Date de consultation', placeholder: '20/05/2020', required: true, type: 'date' },
+                ],
+                'ouvrage-collectif': [
+                    { name: 'auteur', label: 'Auteurs (dir.)', placeholder: 'GUINCHARD Serge et DEBARD Thierry', required: true, helper: 'Indiquez (dir.) après les noms' },
+                    { name: 'titre', label: 'Titre de l\'ouvrage', placeholder: 'Lexique des termes juridiques', required: true },
+                    { name: 'edition', label: 'Édition', placeholder: '27e éd.' },
+                    { name: 'lieu', label: 'Lieu d\'édition', placeholder: 'Paris', required: true },
+                    { name: 'editeur', label: 'Éditeur', placeholder: 'Dalloz', required: true },
+                    { name: 'annee', label: 'Année', placeholder: '2019', required: true, type: 'number' },
+                    { name: 'pages', label: 'Nombre de pages', placeholder: '1139 p.' },
+                ],
+                'chapitre-livre': [
+                    { name: 'auteur', label: 'Auteur du chapitre', placeholder: 'G\'SELL Florence', required: true },
+                    { name: 'titre_chapitre', label: 'Titre du chapitre', placeholder: 'Les décisions algorithmiques', required: true },
+                    { name: 'auteur_ouvrage', label: 'Auteur/Directeur de l\'ouvrage', placeholder: 'G\'SELL Florence (dir.)', required: true },
+                    { name: 'titre_ouvrage', label: 'Titre de l\'ouvrage', placeholder: 'Le Big Data et le Droit', required: true },
+                    { name: 'lieu', label: 'Lieu d\'édition', placeholder: 'Paris', required: true },
+                    { name: 'editeur', label: 'Éditeur', placeholder: 'Dalloz', required: true },
+                    { name: 'collection', label: 'Collection', placeholder: 'coll. Thèmes et commentaires' },
+                    { name: 'annee', label: 'Année', placeholder: '2020', required: true, type: 'number' },
+                    { name: 'pagination', label: 'Pagination', placeholder: 'p. 87-109', required: true },
+                ],
+                'article-revue': [
+                    { name: 'auteur', label: 'Auteur', placeholder: 'DUFOUR Olivia', required: true },
+                    { name: 'titre', label: 'Titre de l\'article', placeholder: 'Coup de jeune sur la rédaction des arrêts', required: true },
+                    { name: 'revue', label: 'Titre de la revue', placeholder: 'Gaz. Pal.', required: true, helper: 'Utilisez les abréviations standards' },
+                    { name: 'mois', label: 'Mois', placeholder: 'mai' },
+                    { name: 'annee', label: 'Année', placeholder: '2019', required: true, type: 'number' },
+                    { name: 'numero', label: 'Numéro', placeholder: 'n° 14', required: true },
+                    { name: 'pagination', label: 'Pagination', placeholder: 'p. 5', required: true },
+                ],
+                'article-ligne': [
+                    { name: 'auteur', label: 'Auteur', placeholder: 'ZALEWSKI-SICARD Vivien', required: true },
+                    { name: 'titre', label: 'Titre de l\'article', placeholder: 'Permis d\'innover et d\'expérimenter', required: true },
+                    { name: 'revue', label: 'Titre de la revue', placeholder: 'RDI', required: true },
+                    { name: 'annee', label: 'Année', placeholder: '2020', required: true, type: 'number' },
+                    { name: 'numero', label: 'Numéro', placeholder: 'n° 1', required: true },
+                    { name: 'pagination', label: 'Pagination', placeholder: 'p. 28', required: true },
+                    { name: 'url', label: 'URL d\'accès', placeholder: 'www.dalloz.fr', required: true },
+                    { name: 'date_consultation', label: 'Date de consultation', placeholder: '20/05/2020', required: true, type: 'date' },
+                ],
+                'article-dossier': [
+                    { name: 'auteur', label: 'Auteur', placeholder: 'BOISSEAU-SOWINSKI Lucille', required: true },
+                    { name: 'titre', label: 'Titre de l\'article', placeholder: 'Le bien-être animal dans la loi EGALIM', required: true },
+                    { name: 'dossier', label: 'Nom du dossier', placeholder: 'La loi EGALIM', required: true },
+                    { name: 'revue', label: 'Titre de la revue', placeholder: 'Droit rural', required: true },
+                    { name: 'mois', label: 'Mois', placeholder: 'avril' },
+                    { name: 'annee', label: 'Année', placeholder: '2019', required: true, type: 'number' },
+                    { name: 'numero', label: 'Numéro', placeholder: 'n° 472', required: true },
+                    { name: 'reference', label: 'Référence', placeholder: 'dossier 26', required: true },
+                ],
+                'encyclopedie': [
+                    { name: 'titre_article', label: 'Titre de l\'article', placeholder: 'Acte authentique', required: true },
+                    { name: 'auteur_encyclopedie', label: 'Auteur(s) de l\'encyclopédie', placeholder: 'GUINCHARD Serge et DEBARD Thierry (dir.)', required: true },
+                    { name: 'titre_encyclopedie', label: 'Titre de l\'encyclopédie', placeholder: 'Lexique des termes juridiques', required: true },
+                    { name: 'edition', label: 'Édition', placeholder: '27e éd.' },
+                    { name: 'lieu', label: 'Lieu d\'édition', placeholder: 'Paris', required: true },
+                    { name: 'editeur', label: 'Éditeur', placeholder: 'Dalloz', required: true },
+                    { name: 'annee', label: 'Année', placeholder: '2019', required: true, type: 'number' },
+                    { name: 'pagination', label: 'Pagination', placeholder: 'p. 18', required: true },
+                ],
+                'fascicule': [
+                    { name: 'auteur', label: 'Auteur', placeholder: 'FRICERO Natalie', required: true },
+                    { name: 'titre', label: 'Titre du fascicule', placeholder: 'Notification des actes de procédure', required: true },
+                    { name: 'jurisclasseur', label: 'Titre du jurisclasseur', placeholder: 'JCl. Procédure civile', required: true },
+                    { name: 'numero', label: 'Numéro du fascicule', placeholder: 'Fasc. n° 600-65', required: true },
+                    { name: 'date_publication', label: 'Date de publication', placeholder: '21 janv. 2019', required: true },
+                    { name: 'date_maj', label: 'Date de mise à jour', placeholder: '25 nov. 2019' },
+                ],
+                'these-imprimee': [
+                    { name: 'auteur', label: 'Auteur', placeholder: 'BLAZY Adrien', required: true },
+                    { name: 'titre', label: 'Titre de la thèse', placeholder: 'L\'organisation judiciaire en Indochine française : 1858-1945', required: true },
+                    { name: 'discipline', label: 'Discipline', placeholder: 'histoire du droit et des institutions', required: true },
+                    { name: 'directeur', label: 'Directeur de thèse', placeholder: 'André CABANIS', required: true },
+                    { name: 'ville', label: 'Ville de soutenance', placeholder: 'Toulouse', required: true },
+                    { name: 'universite', label: 'Université', placeholder: 'Université Toulouse 1 Capitole', required: true },
+                    { name: 'annee', label: 'Année de soutenance', placeholder: '2012', required: true, type: 'number' },
+                    { name: 'pages', label: 'Nombre de pages', placeholder: '1036 p.', required: true },
+                ],
+                'these-ligne': [
+                    { name: 'auteur', label: 'Auteur', placeholder: 'LELOUVIER Aude', required: true },
+                    { name: 'titre', label: 'Titre de la thèse', placeholder: 'Le principe d\'égalité en droit international privé', required: true },
+                    { name: 'discipline', label: 'Discipline', placeholder: 'droit', required: true },
+                    { name: 'directeur', label: 'Directeur de thèse', placeholder: 'Michel ATTAL', required: true },
+                    { name: 'ville', label: 'Ville de soutenance', placeholder: 'Toulouse', required: true },
+                    { name: 'universite', label: 'Université', placeholder: 'Université Toulouse 1 Capitole', required: true },
+                    { name: 'annee', label: 'Année de soutenance', placeholder: '2019', required: true, type: 'number' },
+                    { name: 'pages', label: 'Nombre de pages', placeholder: '990 p.', required: true },
+                    { name: 'url', label: 'URL d\'accès', placeholder: 'http://www.theses.fr/2019TOU10033', required: true },
+                    { name: 'date_consultation', label: 'Date de consultation', placeholder: '29/05/2020', required: true, type: 'date' },
+                ],
+                'working-paper': [
+                    { name: 'auteur', label: 'Auteur(s)', placeholder: 'MICLO Laurent, SPIRO Daniel et WEIBULL Jörgen W.', required: true },
+                    { name: 'titre', label: 'Titre', placeholder: 'Optimal epidemic suppression under an ICU constraint', required: true },
+                    { name: 'date_publication', label: 'Date de publication', placeholder: 'juin 2020', required: true },
+                    { name: 'numero', label: 'Numéro du WP', placeholder: 'Working Paper n° 1111', required: true },
+                    { name: 'pages', label: 'Nombre de pages', placeholder: '51 p.' },
+                    { name: 'url', label: 'URL d\'accès', placeholder: 'http://publications.ut-capitole.fr/35046/', required: true },
+                    { name: 'date_consultation', label: 'Date de consultation', placeholder: '10/06/2020', required: true, type: 'date' },
+                ],
+                'rapport': [
+                    { name: 'auteur', label: 'Auteur / Institution', placeholder: 'COUR DES COMPTES', required: true },
+                    { name: 'titre', label: 'Nom du rapport', placeholder: 'La sécurité sociale : rapport sur l\'application des lois', required: true },
+                    { name: 'lieu', label: 'Lieu d\'édition', placeholder: 'Paris' },
+                    { name: 'editeur', label: 'Éditeur', placeholder: 'La Documentation Française' },
+                    { name: 'collection', label: 'Collection', placeholder: 'coll. Finances et comptes publics' },
+                    { name: 'annee', label: 'Année', placeholder: '2019', required: true, type: 'number' },
+                    { name: 'pages', label: 'Nombre de pages', placeholder: '458 p.' },
+                ],
+                'loi': [
+                    { name: 'nature', label: 'Nature du texte', placeholder: 'Loi', required: true, helper: 'Loi, Décret, Arrêté, Circulaire' },
+                    { name: 'numero', label: 'Numéro', placeholder: 'n° 2018-493', required: true },
+                    { name: 'intitule', label: 'Intitulé', placeholder: 'relative à la protection des données personnelles', required: true },
+                    { name: 'publication', label: 'Publication', placeholder: 'JORF', required: true },
+                    { name: 'numero_publication', label: 'N° de publication', placeholder: 'n° 141' },
+                    { name: 'date', label: 'Date', placeholder: '21 juin 2018', required: true },
+                    { name: 'page', label: 'Page', placeholder: 'p. 14544' },
+                    { name: 'numero_texte', label: 'N° du texte', placeholder: 'texte n° 6' },
+                ],
+                'code': [
+                    { name: 'code_nom', label: 'Nom du code', placeholder: 'Code des relations entre le public et l\'administration', required: true },
+                    { name: 'article', label: 'Article', placeholder: 'art. L. 118-2', required: true },
+                    { name: 'editeur', label: 'Éditeur (si annoté)', placeholder: 'Dalloz' },
+                    { name: 'annee', label: 'Année (si annoté)', placeholder: '2020', type: 'number' },
+                    { name: 'pagination', label: 'Pagination (si annoté)', placeholder: 'p. 26' },
+                ],
+                'decision': [
+                    { name: 'juridiction', label: 'Juridiction', placeholder: 'Cass. 1re civ.', required: true, helper: 'Ex: Cass., CE, Cons. const., TA, CAA' },
+                    { name: 'date', label: 'Date', placeholder: '6 juill. 2017', required: true },
+                    { name: 'numero', label: 'N° de requête / pourvoi', placeholder: 'n° 16-17.217', required: true },
+                    { name: 'parties', label: 'Nom des parties', placeholder: 'SFR, Orange, Free' },
+                    { name: 'publication', label: 'Publication', placeholder: 'Bulletin des arrêts Chambres civiles' },
+                    { name: 'reference', label: 'Référence', placeholder: '2018, I, n° 14, p. 16-18' },
+                ],
+                'commentaire': [
+                    { name: 'juridiction', label: 'Juridiction', placeholder: 'Cass. 1re civ.', required: true },
+                    { name: 'date', label: 'Date', placeholder: '6 juill. 2017', required: true },
+                    { name: 'numero', label: 'N° de l\'affaire', placeholder: 'n° 16-17.217', required: true },
+                    { name: 'parties', label: 'Nom des parties', placeholder: 'SFR, Orange, Free' },
+                    { name: 'revue', label: 'Revue', placeholder: 'RTD Eur.', required: true },
+                    { name: 'annee', label: 'Année', placeholder: '2018', required: true, type: 'number' },
+                    { name: 'numero_revue', label: 'Numéro de la revue', placeholder: 'n° 2' },
+                    { name: 'pagination', label: 'Pagination', placeholder: 'p. 338', required: true },
+                    { name: 'auteur_obs', label: 'Auteur de l\'observation', placeholder: 'A. JEAUNEAU' },
+                ],
+                'site': [
+                    { name: 'auteur', label: 'Auteur / Organisation', placeholder: 'UNIVERSITÉ LAVAL. BIBLIOTHÈQUE', required: true },
+                    { name: 'titre', label: 'Titre de la page', placeholder: 'Site de la Bibliothèque de l\'Université Laval', required: true },
+                    { name: 'date_maj', label: 'Date de mise à jour', placeholder: '15/05/2020' },
+                    { name: 'url', label: 'URL', placeholder: 'http://www.bibl.ulaval.ca', required: true },
+                    { name: 'date_consultation', label: 'Date de consultation', placeholder: '29/05/2020', required: true, type: 'date' },
+                ],
+                'video': [
+                    { name: 'auteur', label: 'Auteur / Créateur', placeholder: 'TOURISME BRETAGNE', required: true },
+                    { name: 'titre', label: 'Titre de la vidéo', placeholder: 'BRETAGNE, laissez-vous surprendre !', required: true },
+                    { name: 'editeur', label: 'Site web / Plateforme', placeholder: 'www.tourismebretagne.com', required: true },
+                    { name: 'date_publication', label: 'Date de publication', placeholder: '8 janv. 2020', required: true },
+                    { name: 'duree', label: 'Durée', placeholder: '2 min 23', required: true },
+                    { name: 'url', label: 'URL', placeholder: 'https://www.youtube.com/watch?v=...', required: true },
+                    { name: 'date_consultation', label: 'Date de consultation', placeholder: '29/05/2020', required: true, type: 'date' },
+                ],
+                'podcast': [
+                    { name: 'auteur', label: 'Auteur / Animateur', placeholder: 'LAURENTIN Emmanuel', required: true },
+                    { name: 'titre_emission', label: 'Titre de l\'émission / Episode', placeholder: 'L\'Europe est-elle un mythe ?', required: true },
+                    { name: 'programme', label: 'Nom du programme', placeholder: 'La fabrique de l\'histoire', required: true },
+                    { name: 'editeur', label: 'Chaîne / Plateforme', placeholder: 'France Culture', required: true },
+                    { name: 'date_diffusion', label: 'Date de diffusion', placeholder: '19 avril 2019', required: true },
+                    { name: 'duree', label: 'Durée', placeholder: '52 min' },
+                    { name: 'url', label: 'URL', placeholder: 'https://www.franceculture.fr/emissions/...', required: true },
+                    { name: 'date_consultation', label: 'Date de consultation', placeholder: '29/05/2020', required: true, type: 'date' },
+                ],
+                'illustration-web': [
+                    { name: 'auteur', label: 'Auteur', placeholder: 'FROBERT David', required: true },
+                    { name: 'titre', label: 'Titre de l\'illustration', placeholder: 'Réserve naturelle de la vallée de Chaudefour', required: true },
+                    { name: 'date_creation', label: 'Date (si connue)', placeholder: 's. d.', helper: 's. d. = sans date' },
+                    { name: 'type', label: 'Type de support', placeholder: 'Photo', required: true, helper: 'Photo, Dessin, Graphique, etc.' },
+                    { name: 'editeur', label: 'Site web', placeholder: 'www.puy-de-dome.fr' },
+                    { name: 'url', label: 'URL', placeholder: 'https://www.puy-de-dome.fr/...', required: true },
+                    { name: 'date_consultation', label: 'Date de consultation', placeholder: '04/06/2020', required: true, type: 'date' },
+                ],
+                'illustration-livre': [
+                    { name: 'auteur', label: 'Auteur / Créateur', placeholder: 'Maurice Hauriou' },
+                    { name: 'titre', label: 'Titre de l\'illustration', placeholder: 'Maurice Hauriou à son domicile', required: true },
+                    { name: 'date_creation', label: 'Date', placeholder: 's. d.', helper: 's. d. = sans date' },
+                    { name: 'type', label: 'Type de support', placeholder: 'photo', required: true, helper: 'photo, dessin, schéma, etc.' },
+                    { name: 'auteur_ouvrage', label: 'Auteur(s) de l\'ouvrage', placeholder: 'ALONSO Christophe, DURANTHON Arnaud', required: true },
+                    { name: 'titre_ouvrage', label: 'Titre de l\'ouvrage', placeholder: 'La pensée du doyen Hauriou', required: true },
+                    { name: 'lieu', label: 'Lieu d\'édition', placeholder: 'Aix-en-Provence', required: true },
+                    { name: 'editeur', label: 'Éditeur', placeholder: 'PUAM', required: true },
+                    { name: 'annee', label: 'Année', placeholder: '2015', required: true, type: 'number' },
+                    { name: 'pagination', label: 'Localisation', placeholder: 'première page de couverture', required: true },
+                ],
+                'illustration-revue': [
+                    { name: 'auteur', label: 'Auteur / Créateur', placeholder: 'BALABAN', required: true },
+                    { name: 'titre', label: 'Titre de l\'illustration', placeholder: 'Liberté', required: true },
+                    { name: 'date_creation', label: 'Date', placeholder: 's. d.', helper: 's. d. = sans date' },
+                    { name: 'type', label: 'Type de support', placeholder: 'dessin', required: true },
+                    { name: 'revue', label: 'Titre de la revue', placeholder: 'Courrier International', required: true },
+                    { name: 'annee', label: 'Année', placeholder: '2020', required: true, type: 'number' },
+                    { name: 'numero', label: 'Numéro', placeholder: 'n° 1543' },
+                    { name: 'pagination', label: 'Page', placeholder: 'p. 18', required: true },
+                ],
+                'entretien': [
+                    { name: 'type_entretien', label: 'Type d\'entretien', placeholder: 'téléphonique', required: true, helper: 'téléphonique, filmé, en personne, etc.' },
+                    { name: 'personne', label: 'Personne interrogée', placeholder: 'Madame Yin CONNUE', required: true, helper: 'Civilité, Prénom NOM' },
+                    { name: 'fonction', label: 'Titre / Fonction', placeholder: 'Présidente de l\'Association des amnésiques', required: true },
+                    { name: 'date', label: 'Date de l\'entretien', placeholder: '29 mai 2020', required: true },
+                    { name: 'lieu', label: 'Lieu', placeholder: 'Conseil Régional de l\'Auvergne-Rhône Alpes' },
+                    { name: 'auteur', label: 'Auteur(s) de l\'interview', placeholder: 'Madame X' },
+                ],
+            };
+
+            const currentTypes = types[activeTab] || [];
+            const currentFields = fields[selectedType] || [];
+
+            const handleTabChange = (tabId) => {
+                setActiveTab(tabId);
+                const firstType = types[tabId][0];
+                setSelectedType(firstType.id);
+                setFormData({});
+                setGeneratedCitation('');
+                setMetadataMessage(null);
+            };
+
+            const handleTypeChange = (typeId) => {
+                setSelectedType(typeId);
+                setFormData({});
+                setGeneratedCitation('');
+                setMetadataMessage(null);
+            };
+
+            const handleInputChange = (name, value) => {
+                setFormData(prev => ({
+                    ...prev,
+                    [name]: value
+                }));
+            };
+
+            const handleCopy = () => {
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = generatedCitation;
+                const textContent = tempDiv.textContent || tempDiv.innerText || '';
+                
+                navigator.clipboard.writeText(textContent).then(() => {
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 2000);
+                });
+            };
+
+            // Fonction pour générer la citation selon le type
+            const generateCitation = () => {
+                const data = formData;
+                let citation = '';
+
+                try {
+                    switch (selectedType) {
+                        case 'ouvrage-imprime':
+                            citation = `${data.auteur}, <i>${data.titre}</i>${data.tomaison ? `, ${data.tomaison}` : ''}${data.edition ? `, ${data.edition}` : ''}, ${data.lieu} : ${data.editeur}${data.collection ? `, ${data.collection}` : ''}, ${data.annee}, ${data.pages}.`;
+                            break;
+
+                        case 'ouvrage-numerique':
+                            citation = `${data.auteur}, <i>${data.titre}</i> [en ligne]${data.edition ? `, ${data.edition}` : ''}, ${data.lieu} : ${data.editeur}${data.collection ? `, ${data.collection}` : ''}, ${data.annee}${data.pages ? `, ${data.pages}` : ''}. Disponible sur : ${data.url} (consulté le ${data.date_consultation}).`;
+                            break;
+
+                        case 'ouvrage-collectif':
+                            citation = `${data.auteur} (dir.), <i>${data.titre}</i>${data.edition ? `, ${data.edition}` : ''}, ${data.lieu} : ${data.editeur}, ${data.annee}${data.pages ? `, ${data.pages}` : ''}.`;
+                            break;
+
+                        case 'chapitre-livre':
+                            citation = `${data.auteur}, « ${data.titre_chapitre} », in ${data.auteur_ouvrage}, <i>${data.titre_ouvrage}</i>, ${data.lieu} : ${data.editeur}${data.collection ? `, ${data.collection}` : ''}, ${data.annee}, ${data.pagination}.`;
+                            break;
+
+                        case 'article-revue':
+                            citation = `${data.auteur}, « ${data.titre} », <i>${data.revue}</i>${data.mois ? `, ${data.mois}` : ''}, ${data.annee}, ${data.numero}, ${data.pagination}.`;
+                            break;
+
+                        case 'article-ligne':
+                            citation = `${data.auteur}, « ${data.titre} », <i>${data.revue}</i> [en ligne], ${data.annee}, ${data.numero}, ${data.pagination}. Disponible sur : ${data.url} (consulté le ${data.date_consultation}).`;
+                            break;
+
+                        case 'article-dossier':
+                            citation = `${data.auteur}, « ${data.titre} » (dossier : ${data.dossier}), <i>${data.revue}</i>${data.mois ? `, ${data.mois}` : ''}, ${data.annee}, ${data.numero}, ${data.reference}.`;
+                            break;
+
+                        case 'encyclopedie':
+                            citation = `« ${data.titre_article} », in ${data.auteur_encyclopedie}, <i>${data.titre_encyclopedie}</i>${data.edition ? `, ${data.edition}` : ''}, ${data.lieu} : ${data.editeur}, ${data.annee}, ${data.pagination}.`;
+                            break;
+
+                        case 'fascicule':
+                            citation = `${data.auteur}, « ${data.titre} », <i>${data.jurisclasseur}</i>, ${data.numero}, ${data.date_publication}${data.date_maj ? ` (mise à jour : ${data.date_maj})` : ''}.`;
+                            break;
+
+                        case 'these-imprimee':
+                            citation = `${data.auteur}, <i>${data.titre}</i>, thèse de doctorat : ${data.discipline} (sous la direction de ${data.directeur}), ${data.ville} : ${data.universite}, ${data.annee}, ${data.pages}.`;
+                            break;
+
+                        case 'these-ligne':
+                            citation = `${data.auteur}, <i>${data.titre}</i> [en ligne], thèse de doctorat : ${data.discipline} (sous la direction de ${data.directeur}), ${data.ville} : ${data.universite}, ${data.annee}, ${data.pages}. Disponible sur : ${data.url} (consulté le ${data.date_consultation}).`;
+                            break;
+
+                        case 'working-paper':
+                            citation = `${data.auteur}, <i>${data.titre}</i> [en ligne], ${data.date_publication}, ${data.numero}${data.pages ? `, ${data.pages}` : ''}. Disponible sur : ${data.url} (consulté le ${data.date_consultation}).`;
+                            break;
+
+                        case 'rapport':
+                            citation = `${data.auteur}, <i>${data.titre}</i>${data.lieu && data.editeur ? `, ${data.lieu} : ${data.editeur}` : ''}${data.collection ? `, ${data.collection}` : ''}, ${data.annee}${data.pages ? `, ${data.pages}` : ''}.`;
+                            break;
+
+                        case 'loi':
+                            citation = `${data.nature} ${data.numero} ${data.intitule}, <i>${data.publication}</i>${data.numero_publication ? `, ${data.numero_publication}` : ''}, ${data.date}${data.page ? `, ${data.page}` : ''}${data.numero_texte ? `, ${data.numero_texte}` : ''}.`;
+                            break;
+
+                        case 'code':
+                            if (data.editeur) {
+                                citation = `<i>${data.code_nom} annoté</i>, ${data.article}, ${data.editeur}, ${data.annee}${data.pagination ? `, ${data.pagination}` : ''}.`;
+                            } else {
+                                citation = `<i>${data.code_nom}</i>, ${data.article}.`;
+                            }
+                            break;
+
+                        case 'decision':
+                            citation = `${data.juridiction}, ${data.date}, ${data.numero}${data.parties ? `, ${data.parties}` : ''}${data.publication ? `, <i>${data.publication}</i>` : ''}${data.reference ? `, ${data.reference}` : ''}.`;
+                            break;
+
+                        case 'commentaire':
+                            citation = `${data.juridiction}, ${data.date}, ${data.numero}${data.parties ? `, ${data.parties}` : ''}, <i>${data.revue}</i>, ${data.annee}${data.numero_revue ? `, ${data.numero_revue}` : ''}, ${data.pagination}${data.auteur_obs ? `, obs. ${data.auteur_obs}` : ''}.`;
+                            break;
+
+                        case 'site':
+                            citation = `${data.auteur}, <i>${data.titre}</i> [en ligne]${data.date_maj ? ` (${data.date_maj})` : ''}. Disponible sur : ${data.url} (consulté le ${data.date_consultation}).`;
+                            break;
+
+                        case 'video':
+                            citation = `${data.auteur}, <i>${data.titre}</i> [en ligne], ${data.editeur}, ${data.date_publication}, 1 vidéo (${data.duree}). Disponible sur : ${data.url} (consulté le ${data.date_consultation}).`;
+                            break;
+
+                        case 'podcast':
+                            citation = `${data.auteur}, « ${data.titre_emission} », in <i>${data.programme}</i> [en ligne], ${data.editeur}, ${data.date_diffusion}${data.duree ? `, 1 enregistrement sonore (${data.duree})` : ''}. Disponible sur : ${data.url} (consulté le ${data.date_consultation}).`;
+                            break;
+
+                        case 'illustration-web':
+                            citation = `${data.auteur}, « ${data.titre} » (${data.date_creation || 's. d.'}) [${data.type}]${data.editeur ? `, ${data.editeur}` : ''}. Disponible sur : ${data.url} (consulté le ${data.date_consultation}).`;
+                            break;
+
+                        case 'illustration-livre':
+                            citation = `${data.auteur ? `${data.auteur}, ` : ''}« ${data.titre} » (${data.date_creation || 's. d.'}) [${data.type}], in ${data.auteur_ouvrage}, <i>${data.titre_ouvrage}</i>, ${data.lieu} : ${data.editeur}, ${data.annee}, ${data.pagination}.`;
+                            break;
+
+                        case 'illustration-revue':
+                            citation = `${data.auteur}, « ${data.titre} » (${data.date_creation || 's. d.'}) [${data.type}], in <i>${data.revue}</i>, ${data.annee}${data.numero ? `, ${data.numero}` : ''}, ${data.pagination}.`;
+                            break;
+
+                        case 'entretien':
+                            citation = `Entretien ${data.type_entretien} avec ${data.personne}, ${data.fonction}, réalisé le ${data.date}${data.lieu ? `, ${data.lieu}` : ''}${data.auteur ? `, par ${data.auteur}` : ''}.`;
+                            break;
+
+                        default:
+                            citation = 'Type de source non pris en charge pour le moment.';
+                    }
+
+                    setGeneratedCitation(citation);
+                } catch (error) {
+                    setGeneratedCitation('Erreur lors de la génération de la citation. Vérifiez les champs obligatoires.');
+                }
+            };
+
+            useEffect(() => {
+                const requiredFields = currentFields.filter(f => f.required).map(f => f.name);
+                const allFilled = requiredFields.every(field => formData[field] && formData[field].trim() !== '');
+                
+                if (allFilled) {
+                    generateCitation();
+                } else {
+                    setGeneratedCitation('');
+                }
+            }, [formData, selectedType]);
+
+            return (
+                <div className="min-h-screen">
+                    <header className="py-12 relative overflow-hidden">
+                        <div className="header-decoration"></div>
+                        <div className="container relative z-10">
+                            <div className="text-center">
+                                <h1 className="text-4xl font-bold mb-3 serif">
+                                    Générateur de Citations Juridiques
+                                </h1>
+                                <p className="text-amber-100 text-lg">
+                                    Outil conforme aux normes universitaires françaises
+                                </p>
+                                <p className="text-stone-400 text-sm mt-2">
+                                    Université de la Nouvelle-Calédonie • 
+                                    GOMES Céline, Comment citer les sources ?, Les bibliothèques de l’Université – Département des Services à la Recherche, Toulouse 1 Capitole, 2012, 8 p.
+                                </p>
+                            </div>
+                        </div>
+                    </header>
+
+                    <div className="container py-8">
+                        <div className="card mb-8">
+                            <h2 className="section-title">Type de source</h2>
+                            <div className="flex flex-wrap gap-3">
+                                {tabs.map((tab) => {
+                                    const Icon = tab.icon;
+                                    return (
+                                        <button
+                                            key={tab.id}
+                                            onClick={() => handleTabChange(tab.id)}
+                                            className={`tab-button ${activeTab === tab.id ? 'active' : ''}`}
+                                        >
+                                            <Icon className="w-5 h-5" />
+                                            {tab.label}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        <div className="card mb-8">
+                            <h2 className="section-title">Format précis</h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                {currentTypes.map((type) => (
+                                    <button
+                                        key={type.id}
+                                        onClick={() => handleTypeChange(type.id)}
+                                        className={`type-card ${selectedType === type.id ? 'active' : ''}`}
+                                    >
+                                        <div className="type-card-label">{type.label}</div>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="grid lg:grid-cols-2 gap-8">
+                            <div className="card">
+                                <h2 className="form-section-title">
+                                    Informations bibliographiques
+                                </h2>
+                                <div className="space-y-5">
+                                    {currentFields.map((field, index) => (
+                                        <div key={field.name} className="field-group" style={{ animationDelay: `${index * 0.05}s` }}>
+                                            <label className="field-label">
+                                                {field.label}
+                                                {field.required && <span className="text-red-600 ml-1">*</span>}
+                                            </label>
+                                            {field.helper && (
+                                                <p className="field-helper">{field.helper}</p>
+                                            )}
+                                            <div className="url-field-container">
+                                                <input
+                                                    type={field.type || 'text'}
+                                                    placeholder={field.placeholder}
+                                                    value={formData[field.name] || ''}
+                                                    onChange={(e) => handleInputChange(field.name, e.target.value)}
+                                                />
+                                                {/* Bouton d'auto-fetch pour le champ URL des sources web */}
+                                                {field.name === 'url' && ['site', 'video', 'podcast'].includes(selectedType) && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => fetchMetadata(formData.url)}
+                                                        disabled={isLoadingMetadata || !formData.url}
+                                                        className="auto-fetch-button"
+                                                    >
+                                                        {isLoadingMetadata ? (
+                                                            <>
+                                                                <div className="spinner"></div>
+                                                                Récupération...
+                                                            </>
+                                                        ) : (
+                                                            <>
+                                                                <Download className="w-4 h-4" />
+                                                                Remplir automatiquement
+                                                            </>
+                                                        )}
+                                                    </button>
+                                                )}
+                                            </div>
+                                            {/* Messages de succès ou d'erreur */}
+                                            {field.name === 'url' && metadataMessage && (
+                                                <div className={metadataMessage.type === 'success' ? 'success-message' : 'error-message'}>
+                                                    {metadataMessage.text}
+                                                </div>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="space-y-6">
+                                <div className="citation-box sticky top-6">
+                                    <div className="flex items-center justify-between mb-6">
+                                        <h2 className="citation-title">Citation générée</h2>
+                                        <button
+                                            onClick={handleCopy}
+                                            disabled={!generatedCitation}
+                                            className="copy-button"
+                                        >
+                                            {copied ? (
+                                                <>
+                                                    <Check className="w-4 h-4" />
+                                                    Copié !
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <Copy className="w-4 h-4" />
+                                                    Copier
+                                                </>
+                                            )}
+                                        </button>
+                                    </div>
+                                    
+                                    {generatedCitation ? (
+                                        <div
+                                            className="citation-output-box citation-output"
+                                            dangerouslySetInnerHTML={{ __html: generatedCitation }}
+                                        />
+                                    ) : (
+                                        <div className="empty-state">
+                                            Remplissez les champs requis pour générer votre citation...
+                                        </div>
+                                    )}
+                                </div>
+
+                                <div className="info-box">
+                                    <h3 className="info-title">Conseils d'utilisation</h3>
+                                    <ul className="info-list">
+                                        <li>
+                                            <span className="info-bullet">•</span>
+                                            <span>Respectez la casse : NOM en majuscules pour les auteurs</span>
+                                        </li>
+                                        <li>
+                                            <span className="info-bullet">•</span>
+                                            <span>Utilisez les abréviations standards pour les revues (Gaz. Pal., RTD civ., etc.)</span>
+                                        </li>
+                                        <li>
+                                            <span className="info-bullet">•</span>
+                                            <span>Les champs marqués d'un * sont obligatoires</span>
+                                        </li>
+                                        <li>
+                                            <span className="info-bullet">•</span>
+                                            <span>Pour les sources web, vous pouvez utiliser l'extraction automatique depuis l'URL</span>
+                                        </li>
+                                        <li>
+                                            <span className="info-bullet">•</span>
+                                            <span>Copiez la citation générée pour l'intégrer dans votre bibliographie</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer>
+                        <div className="container py-8 text-center">
+                            <p className="text-amber-100 text-sm">
+                                Basé sur le guide "Comment citer ses sources ?" • Les bibliothèques de l'Université (2022)
+                            </p>
+                            <p className="text-stone-400 text-xs mt-2">
+                                Outil pédagogique pour les étudiants en droit • Université de la Nouvelle-Calédonie
+                            </p>
+                        </div>
+                    </footer>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<CitationGenerator />, document.getElementById('root'));
+    </script>
+</body>
+</html>
